@@ -1,11 +1,13 @@
 package com.corpcazorla.location.infrastructure.adapter.in.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ApiResponse<T> {
 
     private boolean success;
-    private String message;
     private T data;
-    private Pagination pagination;
+    private ErrorDetail error;
     private Meta meta;
 
  // 1. Constructor vacío: Esencial para Jackson y para el GlobalExceptionMapper
@@ -13,12 +15,11 @@ public class ApiResponse<T> {
         this.meta = new Meta(); // Evita que meta sea null en el JSON
     }
  // 2. Constructor para Éxito: El que usa tu PacienteController
-    public ApiResponse(T data, Pagination pagination) {
+    public ApiResponse(T data, Meta meta) {
         this(); // Llama al constructor vacío para inicializar el meta
         this.success = true;
-        this.message = "Operación exitosa";
         this.data = data;
-        this.pagination = pagination;
+        this.meta = meta;
     }
 
 	public boolean isSuccess() {
@@ -34,14 +35,6 @@ public class ApiResponse<T> {
 		this.data = data;
 	}
 
-	public Pagination getPagination() {
-		return pagination;
-	}
-
-	public void setPagination(Pagination pagination) {
-		this.pagination = pagination;
-	}
-
 	public Meta getMeta() {
 		return meta;
 	}
@@ -50,12 +43,10 @@ public class ApiResponse<T> {
 		this.meta = meta;
 	}
 
-	public String getMessage() {
-		return message;
+	public ErrorDetail getError() {
+		return error;
 	}
-
-	public void setMessage(String message) {
-		this.message = message;
+	public void setError(ErrorDetail error) {
+		this.error = error;
 	}
-    
 }

@@ -1,10 +1,9 @@
 package com.corpcazorla.location.application.service;
 
-import com.corpcazorla.location.domain.model.Complaint;
-import com.corpcazorla.location.domain.model.DataPage;
-import com.corpcazorla.location.infrastructure.adapter.in.dto.ComplaintsRequest;
+import com.corpcazorla.location.application.model.DataPage;
+import com.corpcazorla.location.domain.model.AdministrativeDivision;
 
 public interface AdministrativeDivisionService {
-	DataPage<Complaint> listAdministrativeDivision(ComplaintsRequest request);
+	DataPage<AdministrativeDivision> listAdministrativeDivision(Integer parentId);
 
 }

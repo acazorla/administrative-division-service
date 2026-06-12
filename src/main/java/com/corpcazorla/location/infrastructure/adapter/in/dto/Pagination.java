@@ -13,7 +13,19 @@ public class Pagination {
         this.totalElements = totalElements;
         this.totalPages = totalPages;
     }
+    // ========================================
+    // Factory Method Enterprise
+    // ========================================
 
+    public static Pagination of(Integer totalElements) {
+
+        return new Pagination(
+                1,
+                1,
+                 totalElements,
+                1
+        );
+    }
 	public int getPage() {
 		return page;
 	}

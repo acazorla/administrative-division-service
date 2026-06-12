@@ -1,18 +1,17 @@
 package com.corpcazorla.location.infrastructure.adapter.in.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class Meta {
+    private String traceId;
+    private String requestId;
     private String timestamp;
     private String version;
-    private String traceId;
- // Constructor por defecto para que Jackson no falle
-    public Meta() {}
+    private String path;
+    private String method;
+    private Pagination pagination;
 
-    // Constructor de conveniencia
-    public Meta(String version) {
-        this.timestamp = java.time.OffsetDateTime.now().toString();
-        this.version = version;
-        this.traceId = java.util.UUID.randomUUID().toString();
-    }
 	public String getTimestamp() {
 		return timestamp;
 	}
@@ -35,6 +34,38 @@ public class Meta {
 
 	public void setTraceId(String traceId) {
 		this.traceId = traceId;
+	}
+
+	public String getRequestId() {
+		return requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
+	}
+
+	public String getPath() {
+		return path;
+	}
+
+	public void setPath(String path) {
+		this.path = path;
+	}
+
+	public String getMethod() {
+		return method;
+	}
+
+	public void setMethod(String method) {
+		this.method = method;
+	}
+
+	public Pagination getPagination() {
+		return pagination;
+	}
+
+	public void setPagination(Pagination pagination) {
+		this.pagination = pagination;
 	}
     
 }
